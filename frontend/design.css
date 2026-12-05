@@ -1,0 +1,186 @@
+/* FieldIn v30 — "Floodlight" design system. Loaded LAST, so it restyles every page (SPA + built static pages) from one place.
+   Identity: night-stadium aurora, floating glass nav, huge editorial type, bento grid, cursor spotlight, 3D scroll-reveal, shine buttons.
+   Theme follows the OS (same as before). Remove this file + its <link> to go back to v29. */
+:root{
+  --v-a:#5CFF8F;--v-b:#19E3D0;--v-c:#8B5CF6;--v-d:#FFB020;
+  --v-bg:#04070D;--v-text:#EEF3F8;--v-mute:#9AA8BC;--v-edge:rgba(255,255,255,.1);--v-glass:rgba(14,22,36,.62);
+  --v-glow:rgba(92,255,143,.16);--v-shadow:0 30px 60px -30px rgba(0,0,0,.8);
+  --bg:var(--v-bg);--card:#0B121F;--line:rgba(255,255,255,.1);--ink:var(--v-text);--muted:var(--v-mute);--green-d:#5CFF8F;--green-l:#0E2A21;
+  --radius:22px;
+}
+@media (prefers-color-scheme:light){:root{
+  --v-bg:#F2F5F1;--v-text:#0A1220;--v-mute:#556071;--v-edge:rgba(10,30,20,.1);--v-glass:rgba(255,255,255,.7);
+  --v-glow:rgba(14,159,91,.14);--v-shadow:0 30px 60px -34px rgba(10,30,20,.35);
+  --bg:var(--v-bg);--card:#FFFFFF;--line:rgba(10,30,20,.1);--ink:var(--v-text);--muted:var(--v-mute);--green-d:#0A7B47;--green-l:#E3F6EC;
+}}
+html{scroll-padding-top:96px}
+body{background:var(--v-bg);color:var(--v-text);position:relative;letter-spacing:-.005em}
+/* aurora + grain */
+body::before{content:"";position:fixed;inset:-20vh -10vw auto;height:90vh;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 50% at 18% 30%,rgba(25,227,208,.22),transparent 70%),radial-gradient(38% 46% at 78% 22%,rgba(139,92,246,.2),transparent 70%),radial-gradient(34% 40% at 55% 70%,rgba(92,255,143,.15),transparent 70%);
+  filter:blur(24px);animation:v30aurora 22s ease-in-out infinite alternate}
+@keyframes v30aurora{to{transform:translate3d(4vw,6vh,0) scale(1.08)}}
+body::after{content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:light){body::before{opacity:.5}body::after{opacity:.06;mix-blend-mode:multiply}}
+/* type */
+h1,h2,h3,h4{color:var(--v-text)}
+h1{font-size:clamp(2.4rem,6.4vw,5.2rem);line-height:1.02;letter-spacing:-.045em;font-weight:800}
+main h2{font-size:clamp(1.7rem,3.2vw,2.6rem);letter-spacing:-.035em;line-height:1.08;font-weight:800}
+main h3{letter-spacing:-.02em}
+p,.muted{color:var(--v-mute)}a{color:var(--green-d)}
+.hero h1 em,.l-hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--v-a),var(--v-b) 40%,#A78BFA 75%,var(--v-a));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:v30text 9s linear infinite}
+@keyframes v30text{to{background-position:220% 0}}
+/* floating glass nav */
+.site-header{position:sticky;top:10px;z-index:60;background:transparent!important;border:0!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 12px}
+.site-header .nav{max-width:1180px;margin:0 auto;min-height:58px;padding:8px 10px 8px 16px;border-radius:999px;background:var(--v-glass);border:1px solid var(--v-edge);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 18px 40px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)}
+.nav-links a{border-radius:999px;color:var(--v-mute);transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--v-text);background:rgba(127,140,160,.14)}
+.nav-links a.active{color:#04210F;background:linear-gradient(120deg,var(--v-a),var(--v-b));box-shadow:0 8px 20px -8px rgba(25,227,208,.7)}
+.b1{color:var(--v-text)}
+.icon-btn,.site-header select{border-radius:999px;background:rgba(127,140,160,.12);border:1px solid var(--v-edge);color:var(--v-text)}
+main{padding-top:20px}
+/* hero */
+.hero,.l-hero{border-radius:36px;border:1px solid var(--v-edge);
+  background:radial-gradient(60% 80% at 85% 10%,rgba(139,92,246,.28),transparent 60%),radial-gradient(70% 90% at 5% 100%,rgba(25,227,208,.24),transparent 60%),linear-gradient(160deg,#08111d,#050a13)!important;
+  box-shadow:var(--v-shadow),inset 0 1px 0 rgba(255,255,255,.1)}
+.hero::before,.l-hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/48px 48px;
+  -webkit-mask-image:radial-gradient(70% 70% at 30% 40%,#000,transparent);mask-image:radial-gradient(70% 70% at 30% 40%,#000,transparent)}
+.hero h1,.l-hero h1{color:#fff;max-width:11ch}
+.hero p,.l-hero p{color:#B9C7D8}
+.hero-eyebrow,.l-eye{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);letter-spacing:.14em!important;font-size:.72rem!important}
+.search{border-radius:24px;background:rgba(10,18,30,.72)!important;border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 30px 60px -28px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.1);padding:16px}
+.search label{color:#8EA0B8}
+.search input,.search select{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#fff}
+/* surfaces: glass cards with cursor spotlight */
+.card,.venue-card,.stat,.l-card,.steps li,details,.panel{
+  background-color:var(--card);border:1px solid var(--v-edge);border-radius:var(--radius);
+  background-image:radial-gradient(420px circle at var(--mx,-999px) var(--my,-999px),var(--v-glow),transparent 62%),linear-gradient(150deg,rgba(255,255,255,.06),rgba(255,255,255,0) 45%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),var(--v-shadow)}
+.card:hover,.venue-card:hover,.l-card:hover{border-color:rgba(92,255,143,.45)}
+.venue-card{border-radius:26px}
+.venue-img{background:linear-gradient(135deg,#0c2a3a,#12b886 60%,#8b5cf6)}
+.pill{background:rgba(127,140,160,.14);border-color:var(--v-edge);color:var(--v-text)}
+.pill.green{background:rgba(92,255,143,.14);color:var(--green-d);border-color:rgba(92,255,143,.35)}
+.stat b{font-size:clamp(1.8rem,3vw,2.4rem);letter-spacing:-.04em;background:linear-gradient(120deg,var(--v-text),var(--v-a));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* bento sport grid */
+.grid.g3.bento{grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:14px}
+.sport-tile{--tc:92,255,143;min-height:150px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;text-decoration:none;color:var(--v-text);
+  background-image:radial-gradient(120% 100% at 100% 0,rgba(var(--tc),.28),transparent 60%),radial-gradient(420px circle at var(--mx,-999px) var(--my,-999px),var(--v-glow),transparent 62%)}
+.sport-tile:nth-child(1){grid-column:span 2;grid-row:span 2;min-height:314px}
+/* Last tile stretches over whatever is left of the final row, so the grid has no empty cell for any number of sports (7, 8, 9, 10...).
+   4 columns, tile 1 is 2x2: 9 sports fill exactly; the rules below cover the other counts. */
+@media(min-width:901px){
+.sport-tile:last-child:nth-child(4n):nth-child(n+4){grid-column:span 2}
+.sport-tile:last-child:nth-child(4n+2):nth-child(n+5){grid-column:span 4}
+.sport-tile:last-child:nth-child(4n+3):nth-child(n+5){grid-column:span 3}
+}
+.sport-tile{align-items:flex-start;text-align:left}
+.sport-tile .sport-emoji{position:absolute;right:16px;top:12px;font-size:3.2rem;width:auto;height:auto;background:none!important;border:0!important;box-shadow:none!important;padding:0;line-height:1}
+.sport-tile:nth-child(1) .sport-emoji{font-size:10rem;right:28px;top:26px;filter:drop-shadow(0 30px 24px rgba(0,0,0,.55))}
+.sport-tile strong,.sport-tile b{font-size:1.15rem;letter-spacing:-.02em}
+.sport-tile:nth-child(1) strong,.sport-tile:nth-child(1) b{font-size:2rem}
+.sp-cricket{--tc:239,68,68}.sp-football{--tc:34,197,94}.sp-badminton{--tc:139,92,246}.sp-basketball{--tc:249,115,22}
+.sp-tennis{--tc:190,242,100}.sp-volleyball{--tc:250,204,21}.sp-table-tennis{--tc:244,114,182}.sp-pickleball{--tc:45,212,191}.sp-padel{--tc:59,130,246}
+@media(max-width:900px){.grid.g3.bento{grid-template-columns:repeat(2,1fr)}.sport-tile:nth-child(1){min-height:220px}.sport-tile:nth-child(1) .sport-emoji{font-size:5rem}.sport-tile:last-child:nth-child(even){grid-column:1/-1}}
+/* one-column phones: no 2-wide / 2-tall tile in a 1-column grid (it would create a hidden second column) */
+@media(max-width:300px){.grid.g3.bento>.sport-tile{grid-column:auto!important;grid-row:auto!important}}
+/* buttons */
+.btn{border-radius:14px;color:#04210F;border:0;font-weight:800;letter-spacing:-.01em;
+  background:linear-gradient(120deg,var(--v-a),var(--v-b) 50%,var(--v-a));background-size:220% 100%;background-position:0 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 30px -12px rgba(25,227,208,.65);transition:background-position .6s,transform .15s,box-shadow .2s}
+.btn:hover{background-position:100% 0;transform:translateY(-2px);background-color:transparent}
+.btn.outline,.btn.ghost{background:rgba(127,140,160,.1);color:var(--v-text);border:1px solid var(--v-edge);box-shadow:none}
+.btn.outline:hover,.btn.ghost:hover{background:rgba(127,140,160,.2);color:var(--v-text)}
+.btn.danger{background:transparent;color:#ff6b6b;border:1px solid rgba(255,107,107,.5);box-shadow:none}
+.hero .btn.outline{color:#fff;border-color:rgba(255,255,255,.3)}
+/* forms */
+input,select,textarea{border-radius:14px;background:rgba(127,140,160,.1);border:1px solid var(--v-edge);color:var(--v-text)}
+input:focus,select:focus,textarea:focus{border-color:var(--v-a);box-shadow:0 0 0 4px rgba(92,255,143,.18);background:rgba(127,140,160,.14)}
+.chip{background:rgba(127,140,160,.1);border:1px solid var(--v-edge);color:var(--v-text);border-radius:999px}
+.chip[aria-pressed=true]{background:linear-gradient(120deg,var(--v-a),var(--v-b));color:#04210F;border-color:transparent;box-shadow:0 8px 18px -8px rgba(25,227,208,.7)}
+/* ticker */
+.ticker{border-block:1px solid var(--v-edge);background:rgba(127,140,160,.06);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+/* promo + footer */
+.promo-banner{border-radius:30px;background-image:linear-gradient(120deg,rgba(139,92,246,.35),rgba(25,227,208,.22)),linear-gradient(#0a1424,#0a1424);border:1px solid rgba(255,255,255,.14);color:#fff}
+.site-footer{position:relative;overflow:hidden;background:transparent!important;border-top:1px solid var(--v-edge);margin-top:80px;padding-bottom:140px}
+.site-footer::after{content:"FieldIn";position:absolute;left:50%;bottom:-.22em;transform:translateX(-50%);font-weight:800;letter-spacing:-.06em;line-height:1;font-size:clamp(5rem,20vw,16rem);white-space:nowrap;pointer-events:none;
+  background:linear-gradient(180deg,rgba(92,255,143,.35),transparent 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.site-footer a{color:var(--v-mute)}.site-footer a:hover{color:var(--v-text)}
+/* scroll-reveal (JS adds .rv, removes it after the animation so hover transforms keep working) */
+html.rv-on .rv{opacity:0;transform:translate3d(0,34px,-80px) rotateX(10deg);transform-origin:50% 100%}
+html.rv-on .rv.rv-in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--rd,0s),transform .8s cubic-bezier(.2,.8,.2,1) var(--rd,0s)}
+/* mobile floating tab bar */
+@media (max-width:640px){
+  .site-header{top:6px;padding:0 8px}.site-header .nav{border-radius:22px}
+  .tabbar{left:10px!important;right:10px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;width:auto!important;border-radius:24px;border:1px solid var(--v-edge)!important;background:var(--v-glass)!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  h1{letter-spacing:-.04em}
+}
+@media (prefers-reduced-motion:reduce){body::before,.hero h1 em,.l-hero h1 em{animation:none}html.rv-on .rv{opacity:1;transform:none}}
+@media print{body::before,body::after{display:none}}
+/* grids that must always span the full row (home info blocks) */
+.grid.g2.fill{grid-template-columns:repeat(2,1fr)}
+.grid.g3.fill{grid-template-columns:repeat(3,1fr)}
+@media(max-width:700px){.grid.g2.fill,.grid.g3.fill{grid-template-columns:1fr}}
+/* inner-page titles stay readable; only the hero is huge */
+.page-head h1,.l-w h1,main>h1,article h1,.l-page h1{font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.04em}
+/* light theme: nav must stay legible on the white glass pill */
+@media (prefers-color-scheme:light){
+  html .site-header .nav .b1,html .site-header .brand .b1{color:#0A1220}
+  html .site-header .nav-links a{color:#3A475A}
+  html .site-header .nav-links a:hover{color:#0A1220;background:rgba(10,30,20,.07)}
+  html .site-header .nav-links a.active{color:#04210F}
+  html .site-header .icon-btn,html .site-header select{color:#0A1220;background:rgba(10,30,20,.05)}
+  html .site-header .btn.ghost,html .site-header .btn.outline{color:#0A1220}
+}
+@media (prefers-color-scheme:light){
+  html .site-header .nav .btn.ghost,html .site-header .nav .btn.outline{background:rgba(10,30,20,.06)!important;color:#0A1220!important;border:1px solid rgba(10,30,20,.14)!important}
+  html .site-header .nav-links button,html .site-header .nav-links summary,html .site-header .nav-links [aria-haspopup]{color:#3A475A!important;background:transparent}
+}
+/* ---- v31: footer legibility in BOTH themes + wordmark never covers links ---- */
+.site-footer .foot-grid,.site-footer .foot-bottom{position:relative;z-index:2}
+.site-footer h4{color:var(--v-text)}
+.site-footer .b1{color:var(--v-text)}
+.site-footer p,.site-footer .foot-brand p,.site-footer .foot-brand .small{color:var(--v-mute)}
+.site-footer nav a{color:var(--v-mute)}
+.site-footer nav a:hover{color:var(--green-d);text-decoration:underline}
+.site-footer .foot-bottom{color:var(--v-mute);border-top:1px solid var(--v-edge)}
+.site-footer::after{z-index:0}
+@media (prefers-color-scheme:light){
+  .site-footer::after{background:linear-gradient(180deg,rgba(14,159,91,.2),transparent 75%);-webkit-background-clip:text;background-clip:text}
+  .site-footer .foot-brand .small,.site-footer .foot-bottom{color:#475467}
+}
+/* hero text keeps its own light colours on the always-dark hero, whatever the OS theme */
+.hero .hero-eyebrow,.l-hero .l-eye{color:#6EF0A0!important}
+.hero-sports a{color:#fff}
+.hero-trust,.hero-trust b{color:#E6EEF7}.hero-trust .hero-link{color:#6EF0A0}
+
+/* ---- v32: mobile drawer follows the light theme (was dark panel + dark-grey links = unreadable) ---- */
+@media (prefers-color-scheme:light){
+  @media (max-width:1240px){
+    html .site-header .nav-links{background:rgba(255,255,255,.97)!important;border:1px solid rgba(10,30,20,.10);border-radius:0 0 22px 22px;box-shadow:0 18px 40px -18px rgba(10,30,20,.35)}
+    html .site-header .more-pop{background:rgba(10,30,20,.04)!important;border-color:rgba(10,30,20,.08)!important}
+    html .site-header .more-pop a{color:#1F2A3A!important}
+    html .site-header .more-pop a:hover{background:rgba(10,30,20,.07)!important;color:#0A1220!important}
+    html .site-header .nav-links a{color:#1F2A3A}
+  }
+}
+
+/* ---- v34: dropdown + FAQ follow the visitor's theme (light OR dark) from ONE set of colour tokens ---- */
+html .site-header .more-pop{background:var(--card);border:1px solid var(--line);box-shadow:var(--v-shadow);border-radius:16px;padding:8px;min-width:220px}
+html .site-header .more-pop a{color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:600;opacity:1}
+html .site-header .more-pop a:hover,html .site-header .more-pop a:focus-visible{background:var(--green-l);color:var(--green-d)}
+/* every accordion/FAQ: same look open or closed, one open at a time (script in fx-ui.js) */
+html details{background:var(--card)!important;border:1px solid var(--line);border-radius:16px;padding:0;margin:10px 0;overflow:hidden;box-shadow:none;transition:border-color .2s}
+html details>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;padding:15px 22px;line-height:1.4;margin:0;font-weight:600;font-size:1.05rem;color:var(--ink)}
+html details>summary::-webkit-details-marker{display:none}
+html details>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--green-d);border-bottom:2px solid var(--green-d);transform:rotate(45deg) translateY(-2px);transition:transform .25s}
+html details[open]{border-color:var(--green-d)}
+html details[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+html details>summary:hover{color:var(--green-d)}
+html details>summary:focus-visible{outline:2px solid var(--green-d);outline-offset:-2px;border-radius:16px}
+html details>:not(summary){margin:0;padding:0 22px 20px;color:var(--muted);line-height:1.65}
+/* mobile menu drawer: solid panel in both themes, so the page behind never shows through the links */
+@media (max-width:1240px){html .site-header .nav-links{background:var(--card)!important;-webkit-backdrop-filter:none;backdrop-filter:none}}

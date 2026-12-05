@@ -1,0 +1,32 @@
+{
+  "name": "fieldin",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "backend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace backend",
+    "migrate": "npm run migrate --workspace backend",
+    "test": "npm run test --workspace backend",
+    "build": "npm run build --workspace backend",
+    "build:pages": "node scripts/build-pages.mjs",
+    "start": "npm run start --workspace backend",
+    "create-admin": "npm run create-admin --workspace backend --",
+    "seed:demo": "npm run seed:demo --workspace backend",
+    "export:translations": "node scripts/export-translations.mjs",
+    "build:landing": "node scripts/build-landing.mjs",
+    "build:site": "node scripts/build-pages.mjs && node scripts/build-landing.mjs",
+    "setup": "node scripts/setup.mjs",
+    "local": "node scripts/setup.mjs && npm run dev",
+    "rvm-codes": "npm run rvm-codes --workspace backend --",
+    "build:dist": "node scripts/build-dist.mjs",
+    "build:all": "npm run build:site && npm run build:dist && npm run build"
+  },
+  "devDependencies": {
+    "autocannon": "^8.0.0",
+    "esbuild": "^0.28.2",
+    "postcss": "^8.5.34",
+    "sharp": "^0.35.6"
+  }
+}
