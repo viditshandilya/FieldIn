@@ -17,6 +17,7 @@ const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8',
+  '.apk': 'application/vnd.android.package-archive', // Android app download (/downloads/fieldin.apk). Without this line the file was skipped and the link gave 404.
 };
 const COMPRESSIBLE = new Set(['.html', '.css', '.js', '.json', '.webmanifest', '.svg', '.txt', '.xml', '.ico']);
 
@@ -82,6 +83,7 @@ export function staticSite(dir: string, publicUrl: string, opts: { demo?: boolea
     res.setHeader('ETag', etag);
     res.setHeader('Content-Type', e.type);
     res.setHeader('X-Content-Type-Options', 'nosniff');
+    if (p.endsWith('.apk')) res.setHeader('Content-Disposition', 'attachment; filename="fieldin.apk"');
     if (e.br || e.gz) res.setHeader('Vary', 'Accept-Encoding');
     if (enc) res.setHeader('Content-Encoding', enc);
     if (req.headers['if-none-match'] === etag) { res.status(304).end(); return; }
