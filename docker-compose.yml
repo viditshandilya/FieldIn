@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: fieldin
+      POSTGRES_PASSWORD: fieldin_dev
+      POSTGRES_DB: fieldin
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fieldin -d fieldin"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    profiles: ["app"]          # run everything in Docker:  docker compose --profile app up --build
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      NODE_ENV: development
+      PORT: 4000
+      PUBLIC_URL: http://localhost:4000
+      CORS_ORIGINS: http://localhost:4000
+      DATABASE_URL: postgres://fieldin:fieldin_dev@postgres:5432/fieldin
+      JWT_ACCESS_SECRET: docker-dev-only-secret-0123456789abcdefghijkl
+    ports: ["4000:4000"]
+
+volumes:
+  pgdata:

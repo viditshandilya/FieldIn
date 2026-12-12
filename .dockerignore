@@ -1,0 +1,15 @@
+node_modules
+**/node_modules
+backend/dist
+.env
+.env.*
+!.env.example
+!.env.production.example
+.git
+*.log
+dist
+*.rdb
+*.pem
+*.key
+*.md
+!README.md
